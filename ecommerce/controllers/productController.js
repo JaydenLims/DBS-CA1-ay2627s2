@@ -20,6 +20,9 @@ const getProductById = async (req, res) => {
     res.json({ success: true, ...data });
   } catch (err) {
     console.error(err);
+    if (["P0001", "22P02", "22003"].includes(err.code)) {
+      return res.status(400).json({ success: false, message: err.message });
+    }
     res.status(500).json({ success: false, message: "Server error." });
   }
 };
