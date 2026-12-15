@@ -1,0 +1,55 @@
+/* Supplementary styles use the existing HydroMax product page theme. */
+.review-page { max-width: 1000px; }
+.review-page-header { margin-bottom: 22px; }
+.review-page-header h1 { color: #1a1a2e; margin-bottom: 6px; }
+.review-page-header p { color: #777; }
+.review-panel, .review-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 16px 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.review-form { display: grid; gap: 16px; }
+.review-field { display: flex; flex-direction: column; gap: 7px; }
+.review-field label { font-size: .9rem; font-weight: 600; color: #444; }
+.review-field input, .review-field select, .review-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font: inherit;
+  color: #333;
+}
+.review-field textarea { min-height: 130px; resize: vertical; }
+.review-field input:focus, .review-field select:focus, .review-field textarea:focus {
+  outline: none;
+  border-color: #1b6ca8;
+  box-shadow: 0 0 0 3px rgba(27,108,168,.1);
+}
+.review-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.review-action-link, .review-action-button {
+  display: inline-block;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  background: #1b6ca8;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.review-action-link.secondary, .review-action-button.secondary { background: #e7eef5; color: #26425c; }
+.review-action-link.danger, .review-action-button.danger { background: #f8d7da; color: #721c24; }
+.review-card h2, .review-card h3 { color: #1a1a2e; margin-bottom: 8px; }
+.review-card p { line-height: 1.55; }
+.review-card-heading { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.review-rating { color: #b77900; font-weight: 700; letter-spacing: 1px; }
+.review-meta { color: #777; font-size: .84rem; margin-top: 4px; }
+.review-body { white-space: pre-wrap; overflow-wrap: anywhere; margin: 14px 0; }
+.review-empty { background: #fff; border: 1px dashed #ccd5dd; border-radius: 10px; padding: 28px; color: #777; text-align: center; }
+.review-warning { color: #721c24; }
+.review-success { color: #155724; }
+.review-message { margin: 14px 0; }
+@media (max-width: 600px) { .review-panel, .review-card { padding: 16px; } }

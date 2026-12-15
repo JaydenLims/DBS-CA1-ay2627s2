@@ -21,6 +21,9 @@ const toCamelCase = (str) =>
 
 const transformKeys = (obj) => {
   if (Array.isArray(obj)) return obj.map(transformKeys);
+  // Keep PostgreSQL timestamp values intact; Object.entries(Date) is empty,
+  // which would otherwise turn timestamps into {} in API responses.
+  if (obj instanceof Date) return obj;
   if (obj !== null && typeof obj === "object") {
     return Object.fromEntries(
       Object.entries(obj).map(([k, v]) => [toCamelCase(k), transformKeys(v)])

@@ -12,28 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProducts();
 });
 
-// =============================================================
-// TODO: Implement this function to create a comment
-// This function should:
-// 1. Read the review ID and comment text from the form
-// 2. Send a POST request to /api/comment/create
-// 3. Display a success or error message
-// =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
-}
-
-// =============================================================
-// TODO: Implement this function to delete a comment
-// This function should:
-// 1. Read the comment ID from the form
-// 2. Send a DELETE request to /api/comment/delete
-// 3. Display a success or error message
-// =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
-}
-
 async function loadProducts() {
   const token = localStorage.getItem("token");
   try {
@@ -86,7 +64,7 @@ function renderProducts(products) {
             <span class="product-stock ${stockClass}">${stockLabel}</span>
           </div>
           <button class="btn-review" onclick="goToReview(${p.id}, '${encodeURIComponent(p.name)}')">
-            ✍️ Write a Review
+            Read Reviews &amp; Comments
           </button>
         </div>
       </div>`;
@@ -116,7 +94,7 @@ function filterProducts() {
 function goToReview(productId, productName) {
   localStorage.setItem("selectedProductId", productId);
   localStorage.setItem("selectedProductName", decodeURIComponent(productName));
-  window.location.href = "/review/create";
+  window.location.href = `/product/retrieve/${productId}`;
 }
 
 function logout() {

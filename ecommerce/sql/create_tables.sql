@@ -22,6 +22,15 @@ CREATE TABLE IF NOT EXISTS public.review (
     FOREIGN KEY (product_id) REFERENCES public.product(id)
 );
 
+-- Add timestamp columns to databases created before the review feature was updated.
+ALTER TABLE public.review
+    ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+UPDATE public.review
+   SET created_at = COALESCE(created_at, CURRENT_TIMESTAMP),
+       updated_at = COALESCE(updated_at, created_at, CURRENT_TIMESTAMP)
+ WHERE created_at IS NULL OR updated_at IS NULL;
+
 
 -- Comment Table
 CREATE TABLE IF NOT EXISTS public.comment (
@@ -42,6 +51,14 @@ CREATE TABLE IF NOT EXISTS public.comment (
     FOREIGN KEY (member_id) REFERENCES public.member(id),
     FOREIGN KEY (parent_comment_id) REFERENCES public.comment(id)
 );
+
+ALTER TABLE public.comment
+    ADD COLUMN IF NOT EXISTS created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+UPDATE public.comment
+   SET created_at = COALESCE(created_at, CURRENT_TIMESTAMP),
+       updated_at = COALESCE(updated_at, created_at, CURRENT_TIMESTAMP)
+ WHERE created_at IS NULL OR updated_at IS NULL;
 
 -- Reviews remove all their comments. Removing a parent comment preserves its
 -- replies and promotes them to top-level comments.

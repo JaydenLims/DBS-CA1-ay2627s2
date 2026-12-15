@@ -35,6 +35,9 @@ app.get("/auth/register", (req, res) => {
 app.get("/product/retrieve", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "product", "retrieve", "index.html"));
 });
+app.get("/product/retrieve/:id", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "product", "retrieve", "detail.html"));
+});
 app.get("/review/create", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "review", "create", "index.html"));
 });
