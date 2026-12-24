@@ -16,21 +16,21 @@ BEGIN
     IF p_member_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.member m WHERE m.id = p_member_id
     ) THEN
-        RAISE EXCEPTION 'Member does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Member does not exist.';
     END IF;
 
     IF p_product_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.product p WHERE p.id = p_product_id
     ) THEN
-        RAISE EXCEPTION 'Product does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Product does not exist.';
     END IF;
 
     IF p_rating IS NULL OR p_rating < 1 OR p_rating > 5 THEN
-        RAISE EXCEPTION 'Rating must be between 1 and 5.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Rating must be between 1 and 5.';
     END IF;
 
     IF p_review_text IS NULL OR LENGTH(BTRIM(p_review_text)) = 0 THEN
-        RAISE EXCEPTION 'Review text cannot be empty.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review text cannot be empty.';
     END IF;
 
     IF NOT EXISTS (
@@ -41,8 +41,7 @@ BEGIN
           AND soi.product_id = p_product_id
           AND so.status = 'COMPLETED'
     ) THEN
-        RAISE EXCEPTION 'You can review a product only after purchasing it in a completed order.'
-            USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'You can review a product only after purchasing it in a completed order.';
     END IF;
 
     INSERT INTO public.review (member_id, product_id, rating, review_text)
@@ -68,16 +67,16 @@ BEGIN
     IF p_member_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.member m WHERE m.id = p_member_id
     ) THEN
-        RAISE EXCEPTION 'Member does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Member does not exist.';
     END IF;
     IF p_review_id IS NULL THEN
-        RAISE EXCEPTION 'Review ID is required.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review ID is required.';
     END IF;
     IF p_rating IS NULL OR p_rating < 1 OR p_rating > 5 THEN
-        RAISE EXCEPTION 'Rating must be between 1 and 5.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Rating must be between 1 and 5.';
     END IF;
     IF p_review_text IS NULL OR LENGTH(BTRIM(p_review_text)) = 0 THEN
-        RAISE EXCEPTION 'Review text cannot be empty.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review text cannot be empty.';
     END IF;
 
     UPDATE public.review r
@@ -88,8 +87,7 @@ BEGIN
     RETURNING r.id INTO v_updated_id;
 
     IF v_updated_id IS NULL THEN
-        RAISE EXCEPTION 'Review was not found or does not belong to this member.'
-            USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review was not found or does not belong to this member.';
     END IF;
     RETURN v_updated_id;
 END;
@@ -106,17 +104,16 @@ BEGIN
     IF p_member_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.member m WHERE m.id = p_member_id
     ) THEN
-        RAISE EXCEPTION 'Member does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Member does not exist.';
     END IF;
     IF p_review_id IS NULL THEN
-        RAISE EXCEPTION 'Review ID is required.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review ID is required.';
     END IF;
 
     DELETE FROM public.review r
      WHERE r.id = p_review_id AND r.member_id = p_member_id;
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Review was not found or does not belong to this member.'
-            USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review was not found or does not belong to this member.';
     END IF;
     -- The review_id foreign key on comment cascades the removal to all comments.
     RETURN TRUE;
@@ -140,7 +137,7 @@ BEGIN
     IF p_member_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.member m WHERE m.id = p_member_id
     ) THEN
-        RAISE EXCEPTION 'Member does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Member does not exist.';
     END IF;
 
     RETURN QUERY
@@ -168,22 +165,21 @@ BEGIN
     IF p_member_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.member m WHERE m.id = p_member_id
     ) THEN
-        RAISE EXCEPTION 'Member does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Member does not exist.';
     END IF;
     IF p_review_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.review r WHERE r.id = p_review_id
     ) THEN
-        RAISE EXCEPTION 'Review does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review does not exist.';
     END IF;
     IF p_parent_comment_id IS NOT NULL AND NOT EXISTS (
         SELECT 1 FROM public.comment c
          WHERE c.id = p_parent_comment_id AND c.review_id = p_review_id
     ) THEN
-        RAISE EXCEPTION 'Parent comment does not belong to this review.'
-            USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Parent comment does not belong to this review.';
     END IF;
     IF p_comment_text IS NULL OR LENGTH(BTRIM(p_comment_text)) = 0 THEN
-        RAISE EXCEPTION 'Comment text cannot be empty.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Comment text cannot be empty.';
     END IF;
 
     INSERT INTO public.comment (review_id, member_id, parent_comment_id, comment_text)
@@ -210,7 +206,7 @@ BEGIN
     IF p_review_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.review r WHERE r.id = p_review_id
     ) THEN
-        RAISE EXCEPTION 'Review does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Review does not exist.';
     END IF;
 
     RETURN QUERY
@@ -234,17 +230,16 @@ BEGIN
     IF p_member_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.member m WHERE m.id = p_member_id
     ) THEN
-        RAISE EXCEPTION 'Member does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Member does not exist.';
     END IF;
     IF p_comment_id IS NULL THEN
-        RAISE EXCEPTION 'Comment ID is required.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Comment ID is required.';
     END IF;
 
     DELETE FROM public.comment c
      WHERE c.id = p_comment_id AND c.member_id = p_member_id;
     IF NOT FOUND THEN
-        RAISE EXCEPTION 'Comment was not found or does not belong to this member.'
-            USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Comment was not found or does not belong to this member.';
     END IF;
     -- Replies remain visible as top-level comments when their parent is removed.
     RETURN TRUE;
@@ -270,7 +265,7 @@ BEGIN
     IF p_product_id IS NULL OR NOT EXISTS (
         SELECT 1 FROM public.product p WHERE p.id = p_product_id
     ) THEN
-        RAISE EXCEPTION 'Product does not exist.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Product does not exist.';
     END IF;
 
     RETURN QUERY

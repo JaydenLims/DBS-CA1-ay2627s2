@@ -23,23 +23,23 @@ DECLARE
     v_result JSONB;
 BEGIN
     IF p_start_date IS NOT NULL AND p_end_date IS NOT NULL AND p_start_date > p_end_date THEN
-        RAISE EXCEPTION 'Start date must be on or before end date.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Start date must be on or before end date.';
     END IF;
 
     IF v_gender IS NOT NULL AND v_gender NOT IN ('M', 'F') THEN
-        RAISE EXCEPTION 'Gender filter must be M or F.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Gender filter must be M or F.';
     END IF;
 
     IF v_status IS NOT NULL AND v_status NOT IN ('COMPLETED', 'PACKING', 'CANCELLED') THEN
-        RAISE EXCEPTION 'Status filter is not valid.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Status filter is not valid.';
     END IF;
 
     IF v_sort_by NOT IN ('order_date', 'total_amount', 'customer_name', 'status', 'order_count', 'spending') THEN
-        RAISE EXCEPTION 'Sort option is not valid.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Sort option is not valid.';
     END IF;
 
     IF v_age_group IS NOT NULL AND v_age_group NOT IN ('under_18', '18_25', '26_35', '36_45', '46_60', 'over_60') THEN
-        RAISE EXCEPTION 'Age group filter is not valid.' USING ERRCODE = 'P0001';
+        RAISE EXCEPTION 'Age group filter is not valid.';
     END IF;
 
     WITH filtered_lines AS (
